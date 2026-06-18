@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08080d;
+  --foreground: #f8fafc;
+  
+  --card-bg: rgba(15, 17, 28, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  
+  --primary: #ff2a5f;
+  --primary-hover: #ff0f4d;
+  --primary-glow: rgba(255, 42, 95, 0.35);
+  
+  --secondary: #00f0ff;
+  --secondary-hover: #00cde6;
+  --secondary-glow: rgba(0, 240, 255, 0.35);
+  
+  --accent: #7000ff;
+  --accent-glow: rgba(112, 0, 255, 0.35);
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --grid-color: rgba(255, 255, 255, 0.02);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-text-muted: var(--text-muted);
+  --color-border-color: var(--border-color);
+  
+  --font-sans: 'Outfit', 'Inter', var(--font-sans);
+  
+  --animate-glow-pulse: glow-pulse 3s infinite ease-in-out;
+  --animate-grid-move: grid-move 20s linear infinite;
+  --animate-neon-pulse: neon-pulse 1.5s infinite alternate;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--primary-glow);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 42, 95, 0.6), 0 0 5px rgba(255, 42, 95, 0.3);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes neon-pulse {
+  from {
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6), 0 0 10px var(--primary), 0 0 18px var(--primary);
+  }
+  to {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 14px var(--primary), 0 0 28px var(--primary), 0 0 40px var(--primary);
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2235;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Premium Styling Utilities */
+.glass-panel {
+  background: rgba(13, 15, 26, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(18, 20, 36, 0.8);
+  border-color: rgba(255, 42, 95, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 42, 95, 0.08);
+}
+
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+}
+
+.glow-text-primary {
+  text-shadow: 0 0 10px rgba(255, 42, 95, 0.5);
+}
+
+.glow-text-secondary {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.cyber-button-primary {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary) 0%, #d61646 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.cyber-button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 42, 95, 0.5), 0 0 10px rgba(255, 42, 95, 0.2);
+}
+
+.cyber-button-secondary {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s ease;
+}
+
+.cyber-button-secondary:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* Bracket styling */
+.bracket-connector {
+  position: relative;
+}
+
+.bracket-connector::after {
+  content: '';
+  position: absolute;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-style: solid;
 }

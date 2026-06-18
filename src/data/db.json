@@ -1,0 +1,115 @@
+{
+  "registrations": [],
+  "players": [
+    {
+      "id": "p1",
+      "rank": 1,
+      "name": "Priyanshu Singh",
+      "points": 508754,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p2",
+      "rank": 2,
+      "name": "Arnav Anand",
+      "points": 492110,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p3",
+      "rank": 3,
+      "name": "Priyanshu 30405",
+      "points": 485320,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p4",
+      "rank": 4,
+      "name": "RoboTech Elite",
+      "points": 412980,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p5",
+      "rank": 5,
+      "name": "Cyber Spark",
+      "points": 389450,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p6",
+      "rank": 6,
+      "name": "Mech Master",
+      "points": 365200,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p7",
+      "rank": 7,
+      "name": "Gear Grind",
+      "points": 310150,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    },
+    {
+      "id": "p8",
+      "rank": 8,
+      "name": "Circuit Breaker",
+      "points": 295400,
+      "createdAt": "2026-06-18T04:27:41.645Z"
+    }
+  ],
+  "matches": [
+    {
+      "id": "sf1",
+      "stage": "SEMIS",
+      "label": "Semi-Final 1",
+      "team1": "Robo Knights",
+      "score1": 14,
+      "team2": "Cyber Dragoon",
+      "score2": 18,
+      "status": "COMPLETED",
+      "winner": "Cyber Dragoon",
+      "nextMatchId": "final"
+    },
+    {
+      "id": "sf2",
+      "stage": "SEMIS",
+      "label": "Semi-Final 2",
+      "team1": "Titan Gears",
+      "score1": 20,
+      "team2": "Aero Sparks",
+      "score2": 12,
+      "status": "COMPLETED",
+      "winner": "Titan Gears",
+      "nextMatchId": "final"
+    },
+    {
+      "id": "final",
+      "stage": "FINALS",
+      "label": "Grand Final",
+      "team1": "Cyber Dragoon",
+      "score1": null,
+      "team2": "Titan Gears",
+      "score2": null,
+      "status": "LIVE",
+      "winner": null,
+      "nextMatchId": null
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "title": "Event in Mumbai",
+      "date": "11/11/26",
+      "location": "RRC Mumbai",
+      "category": "Lrn-In"
+    },
+    {
+      "id": "e2",
+      "title": "Event in Delhi",
+      "date": "11/11/26",
+      "location": "RRC Delhi",
+      "category": "Lrn-In"
+    }
+  ]
+}
